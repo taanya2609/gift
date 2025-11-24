@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 4th Anniversary, My Love! ❤️</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --primary-pink:#b35061;
+    --secondary-pink:#F38181;
+    --text-color:#4A4A4A;
+  }
+  body{
+    font-family: 'Inter', sans-serif;
+    background-color:#FFF5F7;
+    color:var(--text-color);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .container-box{ max-width:1200px; padding:1.5rem; }
+
+  .cute-button{
+    background-color:var(--secondary-pink);
+    color:white;
+    padding:.75rem 1.5rem;
+    border-radius:9999px;
+    font-weight:700;
+    transition:all .18s ease;
+    box-shadow:0 4px 6px rgba(243,129,129,.35);
+    border:3px solid white;
+    display:inline-block;
+    text-decoration:none;
+  }
+  .cute-button:hover{ transform:translateY(-3px); background:#EE6A6A; }
+
+  .section-card{
+    background:white;
+    padding:2rem;
+    border-radius:1.5rem;
+    box-shadow:0 10px 30px rgba(255,192,203,.35);
+    border:4px solid var(--primary-pink);
+    position:relative;
+    z-index:5; /* ensure content above hearts */
+  }
+
+  /* Gate page */
+  #gate-page{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    background:linear-gradient(135deg,var(--primary-pink) 0%, #FFEEEE 100%);
+    z-index:1000;
+    transition:opacity .6s ease;
+  }
+
+  /* Heart rain container: behind main content */
+  .heart-container{
+    position:fixed; inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .falling-heart{
+    position:absolute;
+    top:-10vh;
+    animation:fall linear infinite;
+    will-change:transform, opacity;
+  }
+  @keyframes fall{ to { transform: translateY(110vh); opacity:0; } }
+
+  /* Video styling */
+  .video-container{ position:relative; width:100%; overflow:hidden; border-radius:1rem; }
+  .video-container video{
+    width:100%; height:auto; min-height:220px; border-radius:.75rem;
+    background:#ddd;
+    display:block;
+  }
+
+  /* Scrollable reasons improvements */
+  .scrollable-reasons{
+    height:20rem; /* fixed height for consistent scroll behavior */
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch; /* smooth scrolling on iOS */
+    padding:1rem;
+    background:#f8fafc;
+    border-radius:.75rem;
+    border:1px solid rgba(179,80,97,.12);
+  }
+
+  /* Fallback upload area styles */
+  .video-fallback {
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+    justify-content:center;
+    padding:.75rem;
+    border-radius:.5rem;
+    border:2px dashed rgba(0,0,0,.06);
+    background:rgba(255,255,255,.9);
+    margin-top:.75rem;
+  }
+  .hidden{ display:none !important; }
+  /* small helpers */
+  .muted{ color:#6b7280; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <!-- hearts behind everything -->
+  <div id="heart-container" class="heart-container"></div>
+
+  <!-- Gate page -->
+  <div id="gate-page" role="dialog" aria-label="Gate">
+    <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-lg">Hello, My Love!</h1>
+    <p class="text-xl md:text-2xl text-white mb-8 drop-shadow">This gift is prepared just for you.</p>
+    <button id="open-gift-button" class="cute-button text-2xl px-8 py-4">Open Your Anniversary Gift 🎁</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="container mx-auto container-box pt-20 pb-12 hidden" style="position:relative; z-index:10;">
+    <!-- Countdown -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-black text-secondary-pink mb-4">Our 4th Anniversary Countdown!</h2>
+      <div id="countdown" class="text-4xl md:text-6xl font-extrabold text-secondary-pink bg-white p-4 inline-block rounded-2xl shadow-xl border-4 border-primary-pink">
+        Loading...
+      </div>
+      <p class="text-sm md:text-lg mt-3 text-gray-600">Until November 24, 2025 at 1:10 PM</p>
+    </div>
+
+    <!-- Main video -->
+    <section class="section-card mb-10">
+      <h3 class="text-3xl font-bold text-secondary-pink mb-4 text-center border-b-2 pb-2 border-primary-pink">🎬 Main Anniversary Video Edit</h3>
+
+      <div class="video-container shadow-2xl">
+        <!-- main video element -->
+        <video id="main-video" controls playsinline preload="metadata">
+          <!-- Use <source> elements to help browsers detect type -->
+          <source id="main-video-src" src="videoedit.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+
+        <!-- fallback if file missing or cannot load -->
+        <div id="main-fallback" class="video-fallback hidden">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l3-3m-3 3l-3-3M21 21H3" /></svg>
+            <input id="main-file-input" type="file" accept="video/mp4,video/*" class="hidden" />
+            <span class="muted">Video couldn't load from disk — click to upload a local MP4 to play</span>
+          </label>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- Wish video -->
+    <section class="section-card mb-10">
+      <h3 class="text-3xl font-bold text-secondary-pink mb-4 text-center border-b-2 pb-2 border-primary-pink">💖 My Wish For You (Video Message)</h3>
+
+      <div class="video-container shadow-2xl">
+        <video id="wish-video" controls playsinline preload="metadata">
+          <source id="wish-video-src" src="videomessage.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+
+        <div id="wish-fallback" class="video-fallback hidden">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input id="wish-file-input" type="file" accept="video/mp4,video/*" class="hidden" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l3-3m-3 3l-3-3M21 21H3"/></svg>
+            <span class="muted">Video couldn't load — click to upload a local MP4 to play</span>
+          </label>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- Songs playlist -->
+    <section class="section-card mb-10 text-center">
+      <h3 class="text-3xl font-bold text-secondary-pink mb-4 border-b-2 pb-2 border-primary-pink">🎶 Songs I Recorded For You 🎤</h3>
+      <p class="text-lg text-gray-600 mb-6">Click below to open the dedicated playlist of songs I recorded for you!</p>
+
+      <!-- Anchor styled as button (works in most contexts) -->
+      <a id="drive-link" href="https://drive.google.com/drive/folders/16Nwk5pa_7KIpITRyGSsrBQrGjg0XjDjZ?usp=sharing" target="_blank" rel="noopener noreferrer" class="cute-button text-xl px-6 py-3 inline-block shadow-lg hover:shadow-xl">
+        Open My Playlist: Songs For You
+      </a>
+
+      <!-- Extra button that uses window.open to guarantee opening in new tab -->
+      <div class="mt-4">
+        <button id="open-drive-btn" class="cute-button text-lg px-5 py-2">Open Playlist (New Tab)</button>
+      </div>
+
+    
+    </section>
+
+    <!-- 40 reasons -->
+    <section class="section-card mb-10">
+      <h2 class="text-4xl font-bold text-secondary-pink mb-4 border-b-2 pb-2 border-primary-pink">✨ 40 Reasons Why I Love You</h2>
+      <p class="text-lg text-gray-600 mb-4">A scrollable list, because 40 reasons take up a lot of space!</p>
+
+      <div id="reasons-box" class="scrollable-reasons">
+        <ul class="list-disc list-inside space-y-2 text-gray-700">
+          <li>1. Your infectious, booming laugh.</li>
+          <li>2. The way you always believe in my craziest ideas.</li>
+          <li>3. Your ability to fix anything, even if it's just my bad mood.</li>
+          <li>4. How patient you are when I'm rambling about work.</li>
+          <li>5. Your perfectly timed, terrible puns.</li>
+          <li>6. The passion you have for your hobbies.</li>
+          <li>7. The comforting sound of your voice on a late-night call.</li>
+          <li>8. Your kind heart for everyone you meet.</li>
+          <li>9. The way you look at me when we finally meet up.</li>
+          <li>10. Your incredible loyalty to family and friends.</li>
+          <li>11. You make the best coffee (even if it's over video).</li>
+          <li>12. The way you handle stress with calm and grace.</li>
+          <li>13. Your thoughtful, unexpected little gifts.</li>
+          <li>14. You always remember the smallest details about our past.</li>
+          <li>15. The way you inspire me to be better every day.</li>
+          <li>16. Your sense of adventure and desire to explore.</li>
+          <li>17. You are always honest, even when it's hard.</li>
+          <li>18. The way you listen without interrupting.</li>
+          <li>19. Your brilliant mind and endless curiosity.</li>
+          <li>20. You still give me butterflies after four years.</li>
+          <li>21. The way you protect our time together.</li>
+          <li>22. You make boring chores feel fun.</li>
+          <li>23. Your impeccable taste in music (my playlist!).</li>
+          <li>24. The fact that you share your innermost thoughts with me.</li>
+          <li>25. Your ability to turn a bad day around instantly.</li>
+          <li>26. The cute way you scrunch your nose when you concentrate.</li>
+          <li>27. Your commitment to staying healthy.</li>
+          <li>28. The comforting feeling of security when we talk.</li>
+          <li>29. You treat every day like an opportunity.</li>
+          <li>30. The silly nicknames we have for each other.</li>
+          <li>31. You are always the first to apologize.</li>
+          <li>32. Your gentle strength.</li>
+          <li>33. The way you support my career goals unconditionally.</li>
+          <li>34. You can cook surprisingly well!</li>
+          <li>35. You make me feel like I can conquer the world.</li>
+          <li>36. Our shared inside jokes that never get old.</li>
+          <li>37. Your beautiful eyes.</li>
+          <li>38. You always manage to make me laugh until I cry.</li>
+          <li>39. You accept me exactly as I am.</li>
+          <li>40. Because you are uniquely you, and you are mine.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Love letter -->
+    <section class="section-card text-center mb-12">
+      <h3 class="text-3xl font-bold text-secondary-pink mb-4">My Love Letter to You</h3>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        HAPPIESTTTTT 4 YEARSSSSS OF TOGETHERNESSSSSSS MY JAANUUUUUUUUU..I always want you to feel safe, proud, loved and completely comfortable with me like you can come to me anytime with anything and know that I will always be here for you..Even though it has been years now it still feels like decades of memories, comfort and love with you..You are the one I want in every version of my life..My partner, my best friend, my family, my everything..You make me laugh in ways no one ever has and you give me a kind of happiness I never knew I could feel..I never want to lose you my babyyyyty..You own my whole heart fully and completely..Every day with you feels like a new joy, a new reason to smile, a new reason to be grateful..I love your cute little gestures, the way you care about the smallest parts of me, the way you love me in ways I never even imagined being loved..You are truly my safestttt place.. Your arms feel like home and being with you still gives me the same butterfliessss I felt the very first day we shared a hug 4 years back on this day... I love how you share things with me, how you talk to me, how you trust me with your heart..I love you the mostestttttttt.. I love you beyond anything words can ever explain.. Please know I will always love you.. I will never give up on us..You are the one who makes me feel appreciated, accepted, lovable and understood.. I am sorry for the times I have been rude or imperfect.. I never meant to hurt you.. You deserve the entire world and more and I hope one day I can give you everything you have ever dreamedt of.. You are the bestestt boyfriend I could ever ask for.. I hope we stayl together for life..So grateful to have you in my life dear..Even the biggest dictionary in the world does not have enough words to describe how deeply I love you... Forever is the only thing I want with you..I REALLY LOVE YOU THE MOSTESTTTTTTTT MY OMUUUUUUUUUUU
+      </p>
+      <p class="text-xl font-bold" style="color:var(--primary-pink)">- Forever Yours</p>
+    </section>
+  </main>
+
+<script>
+  /* ========== Countdown ========== */
+  const anniversaryDate = new Date("November 24, 2025 13:10:00").getTime();
+  const countdownEl = document.getElementById('countdown');
+
+  function updateCountdown(){
+    const now = Date.now();
+    const diff = anniversaryDate - now;
+    if (diff <= 0) { countdownEl.textContent = "HAPPY ANNIVERSARY! ❤️"; return; }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+    countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ========== Gate open and heart rain ========== */
+  const gatePage = document.getElementById('gate-page');
+  const mainContent = document.getElementById('main-content');
+  const openGiftBtn = document.getElementById('open-gift-button');
+  const heartContainer = document.getElementById('heart-container');
+
+  // heart generator
+  function createHeart(){
+    const s = document.createElement('span');
+    s.className = 'falling-heart';
+    s.textContent = '❤️';
+    const size = Math.random() * 20 + 14;
+    s.style.fontSize = size + 'px';
+    s.style.left = (Math.random() * 95) + 'vw';
+    s.style.opacity = (Math.random()*0.6 + 0.6).toString();
+    s.style.animationDuration = (Math.random()*6 + 4) + 's';
+    s.style.animationDelay = (Math.random()*2) + 's';
+    // random color
+    const colors = ['#FF69B4','#FFC0CB','#F38181'];
+    s.style.color = colors[Math.floor(Math.random()*colors.length)];
+    heartContainer.appendChild(s);
+    s.onanimationend = () => s.remove();
+  }
+
+  let heartInterval;
+  openGiftBtn.addEventListener('click', () => {
+    gatePage.style.opacity = 0;
+    setTimeout(()=> gatePage.classList.add('hidden'), 600);
+    mainContent.classList.remove('hidden');
+    // start hearts
+    if (!heartInterval) heartInterval = setInterval(createHeart, 220);
+  });
+
+  /* ========== Drive link: ensure it opens reliably ========== */
+  const driveUrl = "https://drive.google.com/drive/folders/16Nwk5pa_7KIpITRyGSsrBQrGjg0XjDjZ?usp=sharing";
+  document.getElementById('open-drive-btn').addEventListener('click', () => {
+    // Attempt to open in a new tab; good fallback if anchor doesn't behave
+    window.open(driveUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  // also ensure the anchor has correct href (already included). No harm repeating:
+  document.getElementById('drive-link').setAttribute('href', driveUrl);
+
+  /* ========== VIDEO error handling + local-file fallback ========== */
+
+  function addVideoFallback(videoEl, sourceEl, fallbackWrapperId, inputId) {
+    const fallback = document.getElementById(fallbackWrapperId);
+    const fileInput = document.getElementById(inputId);
+
+    // If the video fails to load, show fallback uploader
+    videoEl.addEventListener('error', (ev) => {
+      console.warn('Video load error for', videoEl.id, ev);
+      fallback.classList.remove('hidden');
+    });
+
+    // If networkState indicates no source at start, show fallback after small delay
+    setTimeout(() => {
+      const state = videoEl.networkState; // 0 = NETWORK_EMPTY, 1 = NETWORK_IDLE, 2 = NETWORK_LOADING, 3 = NETWORK_NO_SOURCE
+      if(state === 3 || (sourceEl && !sourceEl.src)){
+        fallback.classList.remove('hidden');
+      }
+    }, 300);
+
+    // when user selects a local file, set it as the video src
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      // Create object URL and play
+      const url = URL.createObjectURL(file);
+      if(sourceEl) {
+        sourceEl.src = url;
+      } else {
+        videoEl.src = url;
+      }
+      // reload video element and try to play
+      videoEl.load();
+      // Attempt to play after user gesture
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.catch(()=>{}); // ignore autoplay errors
+      }
+      // hide fallback UI
+      fallback.classList.add('hidden');
+    });
+
+    // Also hide fallback when video can play
+    videoEl.addEventListener('canplay', () => {
+      fallback.classList.add('hidden');
+    });
+  }
+
+  // Setup for main and wish videos
+  const mainVideo = document.getElementById('main-video');
+  const mainSrc = document.getElementById('main-video-src');
+  addVideoFallback(mainVideo, mainSrc, 'main-fallback', 'main-file-input');
+
+  const wishVideo = document.getElementById('wish-video');
+  const wishSrc = document.getElementById('wish-video-src');
+  addVideoFallback(wishVideo, wishSrc, 'wish-fallback', 'wish-file-input');
+
+  /* Extra UX: If a video has media that can't be played because of unsupported codecs,
+     inform the user in the fallback area (the file input label text does that). */
+
+  /* ========== Ensure scroll works for reasons (mobile) ========== */
+  // No JS required, but ensure the element isn't overlapped by other elements
+  (function ensureReasonsScroll(){
+    const el = document.getElementById('reasons-box');
+    if(!el) return;
+    el.style.touchAction = 'pan-y';
+  })();
+
+  /* Accessibility improvement: focus main content on open */
+  openGiftBtn.addEventListener('click', ()=> {
+    setTimeout(()=> {
+      const firstHeading = document.querySelector('#main-content h2, #main-content h3');
+      if(firstHeading) firstHeading.setAttribute('tabindex','-1'), firstHeading.focus();
+    }, 700);
+  });
+</script>
+</body>
+</html>
